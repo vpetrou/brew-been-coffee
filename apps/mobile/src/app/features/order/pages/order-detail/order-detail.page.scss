@@ -1,0 +1,25 @@
+.status-info {
+  text-align: center;
+  margin: 16px 0;
+}
+
+.total-section {
+  border-top: 1px solid var(--ion-color-medium);
+  margin-top: 16px;
+  padding-top: 16px;
+}
+
+.total-amount {
+  font-size: 1.2em;
+  font-weight: 600;
+  color: var(--ion-color-coffee);
+}
+
+.action-buttons {
+  margin-top: 24px;
+}
+
+ion-chip[size="large"] {
+  padding: 8px 16px;
+  font-size: 1.1em;
+}

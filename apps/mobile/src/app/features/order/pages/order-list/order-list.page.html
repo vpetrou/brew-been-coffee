@@ -1,0 +1,75 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>My Orders</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="onCreateOrder()">
+        <ion-icon name="add-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">My Orders</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Current Orders Section -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Active Orders</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item
+          *ngFor="let order of orders.slice(0, 2)"
+          button
+          (click)="onOrderTap(order)"
+          detail="true">
+          <ion-label>
+            <h2>Order #{{order.id}}</h2>
+            <p>{{order.items.join(', ')}}</p>
+            <p>Total: ${{order.total}}</p>
+          </ion-label>
+          <ion-chip [color]="getStatusColor(order.status)" slot="end">
+            <ion-label>{{order.estimatedTime}}</ion-label>
+          </ion-chip>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Order History Section -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Order History</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item
+          *ngFor="let order of orders.slice(2)"
+          button
+          (click)="onOrderTap(order)"
+          detail="true">
+          <ion-label>
+            <h2>Order #{{order.id}}</h2>
+            <p>{{order.items.join(', ')}}</p>
+            <p>Total: ${{order.total}}</p>
+          </ion-label>
+          <ion-chip color="medium" slot="end">
+            <ion-label>{{order.estimatedTime}}</ion-label>
+          </ion-chip>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Floating Action Button -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="coffee" (click)="onCreateOrder()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

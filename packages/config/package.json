@@ -1,0 +1,22 @@
+{
+  "name": "@brew-bean/config",
+  "version": "1.0.0",
+  "description": "Shared configuration utilities for Brew Bean Coffee",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "clean": "rm -rf dist",
+    "test": "jest",
+    "lint": "eslint src/**/*.ts",
+    "lint:fix": "eslint src/**/*.ts --fix",
+    "format": "prettier --write src/**/*.ts"
+  },
+  "dependencies": {
+    "@brew-bean/shared": "file:../shared"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,53 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/menu"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{item.name}}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <img [src]="item.image" [alt]="item.name" class="hero-image" onerror="this.src='assets/images/placeholder.jpg'">
+
+  <div class="content-padding">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>{{item.name}}</ion-card-title>
+        <ion-card-subtitle>${{item.price}}</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <p>{{item.description}}</p>
+
+        <!-- Size Selection -->
+        <div class="size-selection" *ngIf="item.sizes.length > 1">
+          <h4>Size</h4>
+          <ion-segment [(ngModel)]="item.selectedSize">
+            <ion-segment-button *ngFor="let size of item.sizes" [value]="size">
+              <ion-label>{{size}}</ion-label>
+            </ion-segment-button>
+          </ion-segment>
+        </div>
+
+        <!-- Ingredients -->
+        <div class="ingredients">
+          <h4>Ingredients</h4>
+          <ion-chip *ngFor="let ingredient of item.ingredients" color="latte">
+            <ion-label>{{ingredient}}</ion-label>
+          </ion-chip>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Fixed Add to Order Button -->
+  <div class="add-to-order-section">
+    <ion-button
+      expand="block"
+      color="coffee"
+      size="large"
+      (click)="onAddToOrder()">
+      Add to Order - ${{item.price}}
+    </ion-button>
+  </div>
+</ion-content>

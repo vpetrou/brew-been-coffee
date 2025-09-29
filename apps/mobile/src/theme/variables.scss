@@ -1,0 +1,122 @@
+// Brew Bean Coffee App Theme
+// For information on how to create your own theme, please see:
+// http://ionicframework.com/docs/theming/
+
+// Coffee-inspired color palette
+:root {
+  // Primary coffee brown tones
+  --ion-color-primary: #8b4513;
+  --ion-color-primary-rgb: 139, 69, 19;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #7a3d11;
+  --ion-color-primary-tint: #97572b;
+
+  // Secondary cream/latte color
+  --ion-color-secondary: #d2b48c;
+  --ion-color-secondary-rgb: 210, 180, 140;
+  --ion-color-secondary-contrast: #000000;
+  --ion-color-secondary-contrast-rgb: 0, 0, 0;
+  --ion-color-secondary-shade: #b99e7b;
+  --ion-color-secondary-tint: #d7bc98;
+
+  // Tertiary espresso dark
+  --ion-color-tertiary: #3c2415;
+  --ion-color-tertiary-rgb: 60, 36, 21;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #352012;
+  --ion-color-tertiary-tint: #50382c;
+
+  // Success - green for completed orders
+  --ion-color-success: #2dd36f;
+  --ion-color-success-rgb: 45, 211, 111;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #28ba62;
+  --ion-color-success-tint: #42d77d;
+
+  // Warning - amber for pending orders
+  --ion-color-warning: #ffc409;
+  --ion-color-warning-rgb: 255, 196, 9;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0, 0, 0;
+  --ion-color-warning-shade: #e0ac08;
+  --ion-color-warning-tint: #ffca22;
+
+  // Danger - red for errors
+  --ion-color-danger: #eb445a;
+  --ion-color-danger-rgb: 235, 68, 90;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #cf3c4f;
+  --ion-color-danger-tint: #ed576b;
+
+  // Coffee shop specific colors
+  --ion-color-coffee: #6f4e37;
+  --ion-color-coffee-rgb: 111, 78, 55;
+  --ion-color-coffee-contrast: #ffffff;
+  --ion-color-coffee-contrast-rgb: 255, 255, 255;
+  --ion-color-coffee-shade: #624530;
+  --ion-color-coffee-tint: #7d5e4b;
+
+  --ion-color-latte: #f5deb3;
+  --ion-color-latte-rgb: 245, 222, 179;
+  --ion-color-latte-contrast: #000000;
+  --ion-color-latte-contrast-rgb: 0, 0, 0;
+  --ion-color-latte-shade: #d8c39e;
+  --ion-color-latte-tint: #f6e1bb;
+
+  // Typography
+  --ion-font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Roboto", sans-serif;
+
+  // Background colors
+  --ion-background-color: #fafafa;
+  --ion-background-color-rgb: 250, 250, 250;
+
+  // Card and surface colors
+  --ion-card-background: #ffffff;
+
+  // Border radius for coffee shop aesthetic
+  --ion-border-radius: 12px;
+  --ion-card-border-radius: 16px;
+}
+
+// Dark mode theme
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ion-color-primary: #b8651a;
+    --ion-color-primary-rgb: 184, 101, 26;
+    --ion-color-primary-shade: #a25917;
+    --ion-color-primary-tint: #bf7131;
+
+    --ion-color-secondary: #a67c52;
+    --ion-color-secondary-rgb: 166, 124, 82;
+    --ion-color-secondary-shade: #926d48;
+    --ion-color-secondary-tint: #af8963;
+
+    --ion-background-color: #1a1a1a;
+    --ion-background-color-rgb: 26, 26, 26;
+
+    --ion-card-background: #2d2d2d;
+  }
+}
+
+// Custom coffee color classes
+.ion-color-coffee {
+  --ion-color-base: var(--ion-color-coffee);
+  --ion-color-base-rgb: var(--ion-color-coffee-rgb);
+  --ion-color-contrast: var(--ion-color-coffee-contrast);
+  --ion-color-contrast-rgb: var(--ion-color-coffee-contrast-rgb);
+  --ion-color-shade: var(--ion-color-coffee-shade);
+  --ion-color-tint: var(--ion-color-coffee-tint);
+}
+
+.ion-color-latte {
+  --ion-color-base: var(--ion-color-latte);
+  --ion-color-base-rgb: var(--ion-color-latte-rgb);
+  --ion-color-contrast: var(--ion-color-latte-contrast);
+  --ion-color-contrast-rgb: var(--ion-color-latte-contrast-rgb);
+  --ion-color-shade: var(--ion-color-latte-shade);
+  --ion-color-tint: var(--ion-color-latte-tint);
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "environment": {
+      "type": "string",
+      "allowedValues": ["dev", "staging", "prod"],
+      "defaultValue": "dev",
+      "metadata": {
+        "description": "Environment for the resource group (dev/staging/prod)"
+      }
+    },
+    "location": {
+      "type": "string",
+      "defaultValue": "eastus",
+      "metadata": {
+        "description": "Primary Azure region for resource deployment"
+      }
+    },
+    "projectName": {
+      "type": "string",
+      "defaultValue": "brewbean",
+      "metadata": {
+        "description": "Project name used in resource naming"
+      }
+    }
+  },
+  "variables": {
+    "resourceGroupName": "[concat(parameters('projectName'), '-', parameters('environment'), '-rg')]",
+    "tags": {
+      "Project": "BrewBeanCoffee",
+      "Environment": "[parameters('environment')]",
+      "CostCenter": "CoffeeShops",
+      "Owner": "DevOps",
+      "Purpose": "DualQueueOrderingSystem",
+      "CreatedBy": "ARM-Template",
+      "CreatedDate": "[utcNow('yyyy-MM-dd')]"
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Resources/resourceGroups",
+      "apiVersion": "2021-04-01",
+      "name": "[variables('resourceGroupName')]",
+      "location": "[parameters('location')]",
+      "tags": "[variables('tags')]",
+      "properties": {}
+    }
+  ],
+  "outputs": {
+    "resourceGroupName": {
+      "type": "string",
+      "value": "[variables('resourceGroupName')]"
+    },
+    "resourceGroupId": {
+      "type": "string",
+      "value": "[resourceId('Microsoft.Resources/resourceGroups', variables('resourceGroupName'))]"
+    },
+    "location": {
+      "type": "string",
+      "value": "[parameters('location')]"
+    },
+    "tags": {
+      "type": "object",
+      "value": "[variables('tags')]"
+    }
+  }
+}

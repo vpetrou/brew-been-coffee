@@ -1,0 +1,22 @@
+ion-card {
+  margin-bottom: 16px;
+  border-radius: var(--ion-card-border-radius);
+}
+
+ion-card-title {
+  color: var(--ion-color-coffee);
+  font-weight: 600;
+}
+
+ion-item {
+  --border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+ion-chip {
+  font-weight: 500;
+}
+
+ion-fab-button {
+  --box-shadow: 0 4px 16px rgba(111, 78, 55, 0.3);
+}

@@ -1,0 +1,107 @@
+version: '3.8'
+
+services:
+  brew-bean-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: brew-bean-api-prod
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - JAVA_OPTS=-Xmx1g -Xms512m -XX:+UseG1GC -XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0
+    volumes:
+      - ./logs:/app/logs
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    networks:
+      - brew-bean-network
+    restart: always
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+    deploy:
+      resources:
+        limits:
+          memory: 1.5G
+          cpus: '1.0'
+        reservations:
+          memory: 512M
+          cpus: '0.5'
+
+  # Production database (PostgreSQL)
+  postgres:
+    image: postgres:15-alpine
+    container_name: brew-bean-postgres
+    environment:
+      - POSTGRES_DB=brewbean
+      - POSTGRES_USER=brewbean_user
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
+    networks:
+      - brew-bean-network
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U brewbean_user -d brewbean"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '0.5'
+
+  # Redis for caching (production)
+  redis:
+    image: redis:7-alpine
+    container_name: brew-bean-redis
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD}
+    volumes:
+      - redis-data:/data
+    networks:
+      - brew-bean-network
+    restart: always
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: '0.25'
+
+  # Nginx reverse proxy
+  nginx:
+    image: nginx:alpine
+    container_name: brew-bean-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    networks:
+      - brew-bean-network
+    depends_on:
+      - brew-bean-api
+    restart: always
+
+networks:
+  brew-bean-network:
+    driver: bridge
+    name: brew-bean-prod-network
+
+volumes:
+  postgres-data:
+    name: brew-bean-postgres-data
+  redis-data:
+    name: brew-bean-redis-data

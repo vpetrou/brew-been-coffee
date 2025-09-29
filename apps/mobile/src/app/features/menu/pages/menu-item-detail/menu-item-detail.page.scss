@@ -1,0 +1,48 @@
+.hero-image {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.content-padding {
+  padding: 16px;
+}
+
+.size-selection {
+  margin: 20px 0;
+}
+
+.size-selection h4 {
+  margin-bottom: 10px;
+  color: var(--ion-color-coffee);
+}
+
+.ingredients {
+  margin-top: 20px;
+}
+
+.ingredients h4 {
+  margin-bottom: 10px;
+  color: var(--ion-color-coffee);
+}
+
+.add-to-order-section {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px;
+  background: var(--ion-color-light);
+  border-top: 1px solid var(--ion-color-medium);
+}
+
+ion-card-title {
+  color: var(--ion-color-coffee);
+  font-weight: 600;
+}
+
+ion-card-subtitle {
+  color: var(--ion-color-primary);
+  font-weight: 600;
+  font-size: 1.2em;
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@brew-bean/api",
+  "version": "1.0.0",
+  "description": "Brew Bean Coffee API - Spring Boot 3.2 with Maven",
+  "scripts": {
+    "build": "./mvnw clean package",
+    "start": "./mvnw spring-boot:run",
+    "test": "./mvnw test",
+    "clean": "./mvnw clean",
+    "compile": "./mvnw compile",
+    "package": "./mvnw package -DskipTests"
+  }
+}

@@ -1,0 +1,51 @@
+# Maven build output
+target/
+!target/*.jar
+
+# Maven wrapper (keep for reproducible builds)
+# .mvn/
+# mvnw
+# mvnw.cmd
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Docker
+Dockerfile
+.dockerignore
+
+# Documentation
+README.md
+*.md
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Test files
+src/test/
+
+# Spring Boot DevTools
+.spring-boot-devtools.properties
+
+# Environment files
+.env
+.env.local
+.env.development
+.env.production
